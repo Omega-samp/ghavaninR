@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio Center 🎙️ — صدا و سیمای ایالت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0600;
+  --card:#110800;
+  --border:#2a1200;
+  --accent:#cc4400;
+  --accent2:#ff7733;
+  --accent3:#ffaa66;
+  --red:#ef4444;
+  --gold:#f0c040;
+  --green:#22c55e;
+  --text:#e8c8a0;
+  --muted:#6b3a20;
+  --white:#fff5ee;
+  --badge:#2a1000;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%,rgba(255,119,51,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 22% 48%,rgba(255,255,200,.3) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 8%,rgba(255,119,51,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 60% 72%,rgba(255,255,200,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 75% 28%,rgba(255,119,51,.5) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 55%,rgba(255,255,200,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 90% 82%,rgba(255,119,51,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 35% 82%,rgba(255,255,200,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 55% 42%,rgba(255,119,51,.4) 0%,transparent 100%),
+    radial-gradient(2px 2px at 18% 65%,rgba(240,192,64,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 70% 90%,rgba(255,255,200,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 5% 88%,rgba(255,119,51,.2) 0%,transparent 100%);
+  pointer-events:none;z-index:0;
+}
+
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0;}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) scale(0);opacity:0;}
+  10%{opacity:1;}90%{opacity:.5;}
+  100%{transform:translateY(-100px) scale(1);opacity:0;}
+}
+.glow-bg{position:fixed;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse 60% 40% at 20% 20%,rgba(204,68,0,.07) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 50% at 80% 80%,rgba(255,119,51,.05) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 30% at 50% 10%,rgba(240,192,64,.04) 0%,transparent 70%);
+  pointer-events:none;z-index:0;}
+
+/* ON AIR BLINK */
+.on-air-dot{display:inline-block;width:8px;height:8px;background:#ef4444;border-radius:50%;animation:onAirBlink 1.2s step-end infinite;margin-left:6px;box-shadow:0 0 8px #ef4444;}
+@keyframes onAirBlink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* NAV */
+nav{position:sticky;top:0;background:rgba(13,6,0,.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,119,51,.2);z-index:100;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;height:56px;
+  animation:slideDown .6s ease both;}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--white);}
+.nav-logo span{color:var(--accent2);}
+.nav-badge{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#ff6666;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px;display:flex;align-items:center;}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:80px 24px 60px;overflow:hidden;}
+.hero-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,119,51,.1);animation:pulseRing 4s ease infinite;}
+.hero-ring:nth-child(1){width:300px;height:300px;animation-delay:0s;}
+.hero-ring:nth-child(2){width:500px;height:500px;animation-delay:1s;}
+.hero-ring:nth-child(3){width:700px;height:700px;animation-delay:2s;}
+@keyframes pulseRing{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(1);}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.03);}}
+.hero-icon{font-size:72px;display:block;animation:heroIcon .8s cubic-bezier(.34,1.56,.64,1) both;filter:drop-shadow(0 0 28px rgba(255,119,51,.8));}
+@keyframes heroIcon{from{transform:scale(0) rotate(-20deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:5px;color:var(--accent2);text-transform:uppercase;margin:16px 0 8px;animation:fadeUp .6s .3s ease both;}
+.hero-title{font-size:32px;font-weight:900;color:var(--white);line-height:1.2;animation:fadeUp .6s .4s ease both;}
+.hero-title .hl{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:13px;color:var(--muted);margin-top:12px;animation:fadeUp .6s .5s ease both;}
+.hero-divider{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);margin:24px auto 0;animation:fadeUp .6s .6s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* CONTENT */
+.content{max-width:720px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
+
+/* SECTION */
+.c-section{
+  margin-bottom:24px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);opacity:0;transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease,border-color .3s;position:relative;
+}
+.c-section.visible{opacity:1;transform:translateY(0);}
+.c-section:hover{border-color:rgba(255,119,51,.3);}
+
+.c-header{
+  position:relative;min-height:160px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px 20px;
+  cursor:pointer;overflow:hidden;user-select:none;
+}
+.c-header-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s ease,filter .5s ease;filter:brightness(.35) saturate(1.2);}
+.c-section:hover .c-header-bg{transform:scale(1.04);filter:brightness(.45) saturate(1.3);}
+.c-header-gradient{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,6,0,.97) 0%,rgba(13,6,0,.4) 60%,transparent 100%);}
+.c-header-left{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px;}
+.c-scene-badge{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0d0600;font-weight:800;font-size:10px;
+  padding:3px 10px;border-radius:20px;display:inline-block;width:fit-content;
+}
+.c-scene-icon{font-size:36px;filter:drop-shadow(0 0 14px rgba(255,119,51,.8));animation:iconFloat 3s ease infinite;}
+@keyframes iconFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.c-header-content{position:relative;z-index:1;text-align:center;}
+.c-title{font-size:20px;font-weight:800;color:var(--white);line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.8);}
+.c-tagline{font-size:11px;color:var(--accent2);margin-top:4px;font-weight:500;letter-spacing:1px;}
+.c-header::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:2;}
+
+/* BODY */
+.c-body{background:var(--card);max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 20px;}
+.c-section.open .c-body{max-height:4000px;padding:24px 20px;}
+
+/* SHIFTS */
+.shifts{display:flex;flex-direction:column;gap:10px;}
+.shift{display:flex;align-items:center;gap:14px;background:rgba(255,119,51,.05);border:1px solid rgba(255,119,51,.15);border-radius:8px;padding:12px 16px;transition:border-color .2s,transform .2s;}
+.shift:hover{border-color:rgba(255,119,51,.4);transform:translateX(-4px);}
+.shift-icon{font-size:22px;}
+.shift-label{font-weight:600;color:var(--white);font-size:14px;}
+.shift-time{color:var(--accent2);font-weight:700;font-size:14px;margin-right:auto;direction:ltr;}
+
+/* RULES */
+.rules-list{display:flex;flex-direction:column;gap:10px;}
+.rule{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,119,51,.08);font-size:14px;}
+.rule:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{background:rgba(255,119,51,.18);color:var(--accent2);font-weight:800;font-size:11px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* RANKS */
+.ranks-list{display:flex;flex-direction:column;gap:8px;}
+.rank-item{display:flex;align-items:center;gap:12px;background:rgba(255,119,51,.03);border:1px solid var(--border);border-radius:8px;padding:12px 14px;transition:all .2s;}
+.rank-item:hover{border-color:rgba(255,119,51,.35);background:rgba(255,119,51,.07);transform:translateX(-4px);}
+.rank-badge{background:rgba(255,119,51,.15);color:var(--accent2);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;flex-shrink:0;direction:ltr;}
+.rank-name{font-weight:600;color:var(--white);font-size:13px;}
+.rank-role{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* RADIO CODE TABLE */
+.radio-grid{display:flex;flex-direction:column;gap:6px;}
+.radio-row{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;background:rgba(255,119,51,.04);border:1px solid rgba(255,119,51,.1);border-radius:6px;font-size:13px;transition:background .15s;}
+.radio-row:hover{background:rgba(255,119,51,.09);}
+.radio-code{background:rgba(255,119,51,.2);color:var(--accent2);font-weight:800;font-size:11px;padding:3px 8px;border-radius:4px;flex-shrink:0;direction:ltr;min-width:54px;text-align:center;}
+.radio-desc{line-height:1.6;}
+
+/* INFO BOXES */
+.info-box{background:rgba(255,119,51,.07);border:1px solid rgba(255,119,51,.25);border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px;color:var(--accent2);line-height:1.8;}
+.warn-box{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:12px 14px;font-size:13px;margin-top:10px;color:#fca5a5;line-height:1.8;}
+.alert-box{background:rgba(240,192,64,.06);border:1px solid rgba(240,192,64,.2);border-radius:8px;padding:12px 14px;font-size:13px;margin-top:10px;color:#f0d080;line-height:1.8;}
+.ok-box{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:12px 14px;font-size:13px;margin-top:10px;color:#86efac;line-height:1.8;}
+
+/* DUTY */
+.duty-item{background:rgba(255,119,51,.04);border-right:3px solid var(--accent);border-radius:6px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.8;}
+.duty-item:last-child{margin-bottom:0;}
+.duty-title{font-weight:700;color:var(--white);margin-bottom:5px;}
+
+/* REQ LIST */
+.req-list{display:flex;flex-direction:column;gap:8px;}
+.req-item{display:flex;align-items:flex-start;gap:10px;background:rgba(255,119,51,.04);border-right:3px solid var(--accent);border-radius:6px;padding:10px 14px;font-size:14px;transition:background .2s;}
+.req-item:hover{background:rgba(255,119,51,.1);}
+
+/* VEHICLE */
+.vehicle-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.vehicle-item{display:flex;align-items:center;gap:10px;background:rgba(255,119,51,.07);border:1px solid rgba(255,119,51,.2);border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--white);}
+.vehicle-item .vi{font-size:18px;}
+.vehicle-excl{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 12px;font-size:13px;color:#fca5a5;margin-bottom:6px;}
+
+/* SKY GRADIENT HEADERS */
+.sky-1{background:linear-gradient(135deg,#150500,#2a0d00,#1a0800,#0d0600) !important;}
+.sky-2{background:linear-gradient(135deg,#100400,#200900,#160600,#0d0600) !important;}
+.sky-3{background:linear-gradient(135deg,#140600,#280b00,#180700,#0d0600) !important;}
+.sky-4{background:linear-gradient(135deg,#180500,#300a00,#200600,#0d0600) !important;}
+.sky-5{background:linear-gradient(135deg,#120500,#240900,#180600,#0d0600) !important;}
+.sky-6{background:linear-gradient(135deg,#160400,#2c0800,#1c0500,#0d0600) !important;}
+.sky-7{background:linear-gradient(135deg,#140600,#280b00,#180800,#0d0600) !important;}
+.sky-8{background:linear-gradient(135deg,#100800,#201000,#180c00,#0d0600) !important;}
+.sky-9{background:linear-gradient(135deg,#120600,#220b00,#160800,#0d0600) !important;}
+
+/* FOOTER */
+.footer{text-align:center;padding:32px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);position:relative;z-index:1;}
+.footer span{color:var(--accent2);font-weight:600;}
+
+/* LOAD TIMES */
+.load-times{display:flex;flex-direction:column;gap:8px;}
+.load-time{display:flex;align-items:center;gap:12px;background:rgba(255,119,51,.05);border:1px solid rgba(255,119,51,.15);border-radius:8px;padding:10px 14px;font-size:13px;}
+.load-tag{background:rgba(255,119,51,.2);color:var(--accent2);font-weight:700;font-size:11px;padding:2px 8px;border-radius:4px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+<div class="glow-bg"></div>
+
+<nav>
+  <div class="nav-logo">🎙️ <span>Radio Center</span> — صدا و سیما</div>
+  <div class="nav-badge">Ω Omega</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <span class="hero-icon">📡</span>
+  <div class="hero-label">Radio Center — صدا و سیمای ایالت</div>
+  <div class="hero-title">قوانین<br><span class="hl">سازمان رسانه‌ای</span></div>
+  <div class="hero-sub">صدای ایالت — همیشه در حال پخش — همیشه در صحنه</div>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="content">
+
+  <!-- بخش ۱ — معرفی -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-1"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۱</span>
+        <span class="c-scene-icon">📺</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">معرفی سازمان</div>
+        <div class="c-tagline">رادیو سنتر — چشم و گوش ایالت</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="info-box">📡 رادیو سنتر — قدرتمندترین رسانه رسمی ایالت. هر اتفاقی بیفتد، ما اول خبر داریم.</div>
+      <p style="font-size:14px;line-height:2;color:#e8c8a0;margin-bottom:14px;">
+        📸 تیم صدا و سیما موظف است از تمامی اخبار سراسر ایالت امگا اطلاع‌رسانی کند. هیچ رویدادی نباید بدون پوشش خبری باقی بماند — از حوادث کوچک محلی تا بزرگ‌ترین اتفاقات سیاسی.
+      </p>
+      <p style="font-size:14px;line-height:2;color:#e8c8a0;margin-bottom:14px;">
+        🌦️ همچنین پیش‌بینی آب و هوای تمامی شهرهای ایالت به‌طور روزانه بر عهده این سازمان است. گزارش دقیق دما، بارش و شرایط جوی از خدمات اصلی رادیو سنتر به شهروندان می‌باشد.
+      </p>
+      <p style="font-size:14px;line-height:2;color:#e8c8a0;">
+        🎤 اعضای تیم صدا و سیما تمامی مصاحبه‌ها با رئیس‌جمهور، رهبران و فرماندهان جناح‌ها را به‌صورت پخش زنده به مردم آگاه‌سازی می‌کنند. شفافیت، سرعت و دقت سه اصل اساسی ماست.
+      </p>
+    </div>
+  </div>
+
+  <!-- بخش ۲ — شیفت کاری -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-2"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۲</span>
+        <span class="c-scene-icon">⏰</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">شیفت کاری</div>
+        <div class="c-tagline">خبرنگار خوب همیشه آماده است — اخبار منتظر نمی‌ماند</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="shifts">
+        <div class="shift"><span class="shift-icon">🌅</span><span class="shift-label">شیفت صبح سازمان</span><span class="shift-time">09:00 — 12:00</span></div>
+        <div class="shift"><span class="shift-icon">🏙️</span><span class="shift-label">شیفت عصر سازمان</span><span class="shift-time">14:00 — 18:00</span></div>
+        <div class="shift"><span class="shift-icon">🌙</span><span class="shift-label">شیفت شب سازمان</span><span class="shift-time">20:30 — 00:00</span></div>
+      </div>
+      <div class="alert-box" style="margin-top:14px;">
+        ⚠️ حضور در شیفت مربوطه اجباری است. هر غیبتی باید از قبل به ارشد اطلاع داده شود. پخش زنده هر شب ساعت ۲۱:۰۰ برگزار می‌شود.
+      </div>
+    </div>
+  </div>
+
+  <!-- بخش ۳ — عضوگیری -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-3"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۳</span>
+        <span class="c-scene-icon">🪪</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">شرایط عضویت</div>
+        <div class="c-tagline">فقط بهترین‌ها صدای ایالت می‌شوند</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="duty-item">
+        <div class="duty-title">📋 نحوه عضوگیری</div>
+        زمان و مکان مشخص‌شده توسط رئیس صدا و سیما یا معاون آن اعلام می‌شود. عضوگیری آزاد است و افراد واجد شرایط می‌توانند ثبت‌نام کنند.
+      </div>
+      <div class="duty-item">
+        <div class="duty-title">✅ شرایط لازم برای عضویت</div>
+        <div class="req-list">
+          <div class="req-item"><span>🎂</span><span><strong style="color:var(--white)">حداقل سن ۱۲ سال</strong> — افراد زیر سن مجاز به ورود نیستند</span></div>
+          <div class="req-item"><span>🤝</span><span><strong style="color:var(--white)">افراد با ادب و معاشرتی</strong> — رفتار حرفه‌ای در تمام موقعیت‌ها الزامی است</span></div>
+          <div class="req-item"><span>🎬</span><span><strong style="color:var(--white)">ادیتور حرفه‌ای</strong> — توانایی ویرایش اخبار و تهیه متن گزارش به‌صورت اصولی</span></div>
+          <div class="req-item"><span>📖</span><span><strong style="color:var(--white)">بلد بودن قوانین RP</strong> — آشنایی کامل با قوانین نقش‌بازی ایالت، بدون استثنا</span></div>
+          <div class="req-item"><span>📻</span><span><strong style="color:var(--white)">کدهای رادیویی</strong> — حفظ کامل تمام کدهای رادیویی سازمانی</span></div>
+          <div class="req-item"><span>📋</span><span><strong style="color:var(--white)">آشنایی با قوانین سازمان</strong> — مطالعه و تسلط کامل بر تمام بخش‌های این سند</span></div>
+        </div>
+      </div>
+      <div class="alert-box">🎙️ بدون تأیید رئیس یا معاون، عضویت رسمی صادر نخواهد شد.</div>
+    </div>
+  </div>
+
+  <!-- بخش ۴ — اخلاق و عملی -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-4"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۴</span>
+        <span class="c-scene-icon">📜</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">اخلاق و قوانین عملی</div>
+        <div class="c-tagline">خبرنگار واقعی این اصول را در خون دارد</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="rules-list">
+        <div class="rule"><div class="rule-num">۱</div><span><strong style="color:var(--white)">احترام متقابل</strong> — احترام به تمامی اعضا بر یکدیگر و بر مردم کاملاً الزامی است. هیچ توهینی در هیچ شرایطی تحمل نمی‌شود.</span></div>
+        <div class="rule"><div class="rule-num">۲</div><span><strong style="color:var(--white)">اعلام نام درجه</strong> — صدا زدن اعضا از روی اسم درجه‌شان الزامی است. استفاده از نام‌مستعار در محیط رسمی مجاز نیست.</span></div>
+        <div class="rule"><div class="rule-num">۳</div><span><strong style="color:var(--white)">رفتار حرفه‌ای</strong> — از مسخره‌بازی، شوخی‌های نامناسب و رفتارهای غیررسمی در حین انجام وظیفه کاملاً پرهیز کنید.</span></div>
+        <div class="rule"><div class="rule-num">۴</div><span><strong style="color:var(--white)">کلمات ممنوع</strong> — استفاده از کلماتی نظیر xd، hh، Hol، OYeh و ... در فضای رسمی سازمان کاملاً ممنوع است.</span></div>
+        <div class="rule"><div class="rule-num">۵</div><span><strong style="color:var(--white)">عدم پخش مستقل</strong> — تیم ادیتور حق پخش مستقل اخبار را ندارند. تمام محتوا باید از طریق زنجیره ارشد تأیید شود.</span></div>
+        <div class="rule"><div class="rule-num">۶</div><span><strong style="color:var(--white)">گزارش روزانه</strong> — تمامی اعضای خبرنگار موظفند هر روز خبر خود را به ارشدان خود تحویل دهند.</span></div>
+        <div class="rule"><div class="rule-num">۷</div><span><strong style="color:var(--white)">حداقل مصاحبه</strong> — اعضای مصاحبه‌گر باید در هفته حداقل ۴ بار مصاحبه از ارگان مخصوص خود داشته باشند.</span></div>
+        <div class="rule"><div class="rule-num">۸</div><span><strong style="color:var(--white)">ممنوعیت مصاحبه با مافیا</strong> — مصاحبه از مافیا و گنگستر‌ها کاملاً ممنوع است. نقض این قانون = اخراج فوری.</span></div>
+        <div class="rule"><div class="rule-num">۹</div><span><strong style="color:var(--white)">اطلاع‌رسانی به ارشد</strong> — تمامیه اتفاقات روزانه را در اختیار ارشدان قرار دهید. هیچ رویدادی نباید پنهان بماند.</span></div>
+      </div>
+      <div class="warn-box">⚠️ فاش کردن اطلاعات درون سازمانی به بیرون کاملاً ممنوع و منجر به اخراج فوری می‌شود!</div>
+    </div>
+  </div>
+
+  <!-- بخش ۵ — وسایل نقلیه -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-5"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۵</span>
+        <span class="c-scene-icon">🚗</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">نحوه استفاده از وسایل نقلیه</div>
+        <div class="c-tagline">هر درجه — یک وسیله نقلیه مخصوص</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="info-box">🚗 دسترسی به وسایل نقلیه سازمانی بر اساس درجه و نوع وظیفه تعریف شده است.</div>
+      <div class="vehicle-grid">
+        <div class="vehicle-item"><span class="vi">🎤</span><span>بالگرد — فقط مصاحبه‌گران</span></div>
+        <div class="vehicle-item"><span class="vi">🌦️</span><span>ون — افراد رادیویی آب و هوا</span></div>
+      </div>
+      <div class="vehicle-excl">
+        🚫 <strong>ادیتورها</strong> از بقیه ماشین‌ها می‌توانند استفاده کنند — <strong>به جز</strong> ماشین‌های اختصاصی مصاحبه‌گران و هوا شناسان.
+      </div>
+      <div class="alert-box">⚠️ استفاده غیرمجاز از وسایل نقلیه سازمانی تخلف جدی محسوب می‌شود.</div>
+    </div>
+  </div>
+
+  <!-- بخش ۶ — درجات و وظایف -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-6"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۶</span>
+        <span class="c-scene-icon">🎖️</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">درجات و وظایف تیم</div>
+        <div class="c-tagline">از فیلمبردار تا رئیس — هر درجه یک مسئولیت</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="ranks-list">
+        <div class="rank-item">
+          <div class="rank-badge">RANK 1</div>
+          <div><div class="rank-name">📸 فیلمبردار</div><div class="rank-role">فیلم‌برداری از صحنه اتفاق و از خبرنگار در حین گزارش</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 2</div>
+          <div><div class="rank-name">🎬 فیلمبردار مصاحبه</div><div class="rank-role">فیلم‌برداری از مصاحبه‌گر در حین انجام مصاحبه رسمی</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 3-4</div>
+          <div><div class="rank-name">📰 خبرنگار</div><div class="rank-role">جمع‌آوری اطلاعات — گزارش رویدادهای روزانه — اطلاع‌رسانی حوادث اتفاق‌افتاده</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 5</div>
+          <div><div class="rank-name">🎤 مصاحبه‌گر</div><div class="rank-role">مصاحبه از رئیس ارتش، سربازان — مصاحبه از پلیس‌های شهر SF و LV</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 6</div>
+          <div><div class="rank-name">🎧 مصاحبه‌گر ارشد</div><div class="rank-role">مصاحبه از رئیس‌جمهوری ایالت — فدرال — پلیس LS — یگان ویژه — بیمارستان</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 7</div>
+          <div><div class="rank-name">🌦️ هوا شناس</div><div class="rank-role">گزارش آب و هوا و دمای تمامی شهرهای ایالت به‌صورت روزانه</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 8</div>
+          <div><div class="rank-name">💻 ادیتور</div><div class="rank-role">ویرایش اخبار — خلاصه‌سازی تمام خبرها در یک متن — تحویل متن به ارشد</div></div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge">RANK 9</div>
+          <div><div class="rank-name">👔 ارشد</div><div class="rank-role">قرار دادن متن در گروه اخبار روزانه صدا و سیمای ایالت امگا</div></div>
+        </div>
+        <div class="rank-item" style="border-color:rgba(255,119,51,.4);">
+          <div class="rank-badge" style="background:rgba(255,119,51,.25);color:var(--accent2);">RANK 10</div>
+          <div>
+            <div class="rank-name" style="color:var(--accent2);">👑 رئیس سازمان</div>
+            <div class="rank-role">نظارت بر تمامی اعضا — آگاه‌سازی مردم از خبرهای مهم ایالت — فرماندهی کل سازمان</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- بخش ۷ — شرایط پخش زنده -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-7"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۷</span>
+        <span class="c-scene-icon">🔴</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">شرایط پخش زنده</div>
+        <div class="c-tagline">ON AIR — هر شب ساعت ۲۱:۰۰</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="info-box">🎙️ پخش زنده مهم‌ترین لحظه روز رادیو سنتر است — همه باید آماده باشند.</div>
+      <div class="rules-list">
+        <div class="rule"><div class="rule-num">۱</div><span><strong style="color:var(--white)">مکان پخش</strong> — پخش زنده باید درون سازمان یا درون بالگرد برگزار شود. خارج از این دو مکان مجاز نیست.</span></div>
+        <div class="rule"><div class="rule-num">۲</div><span><strong style="color:var(--white)">حداکثر حضور</strong> — پخش زنده حداکثر دو نفر درون آن باشند. حضور بیشتر اجازه داده نمی‌شود.</span></div>
+        <div class="rule"><div class="rule-num">۳</div><span><strong style="color:var(--white)">لحن رسمی</strong> — در پخش زنده باید به‌صورت رسمی صحبت کنید. لحن غیررسمی یا شوخی اکیداً ممنوع است.</span></div>
+        <div class="rule"><div class="rule-num">۴</div><span><strong style="color:var(--white)">مهمان</strong> — در پخش زنده می‌توانید یک مهمان هم داشته باشید. مهمان باید از قبل اطلاع‌رسانی شود.</span></div>
+      </div>
+      <div class="ok-box">🕘 ساعت برگزاری پخش زنده: <strong>هر شب ساعت ۲۱:۰۰</strong></div>
+    </div>
+  </div>
+
+  <!-- بخش ۸ — کدهای رادیویی -->
+  <div class="c-section">
+    <div class="c-header" onclick="toggle(this)">
+      <div class="c-header-bg sky-8"></div>
+      <div class="c-header-gradient"></div>
+      <div class="c-header-left">
+        <span class="c-scene-badge">بخش ۸</span>
+        <span class="c-scene-icon">📻</span>
+      </div>
+      <div class="c-header-content">
+        <div class="c-title">کدهای رادیویی</div>
+        <div class="c-tagline">زبان رسمی سازمان — این کدها را حفظ کن</div>
+      </div>
+    </div>
+    <div class="c-body">
+      <div class="info-box">📡 استفاده از کدهای رادیویی در تمامی ارتباطات سازمانی الزامی است. حفظ این کدها شرط عضویت است!</div>
+      <div class="radio-grid">
+        <div class="radio-row"><span class="radio-code">CODE 0</span><span class="radio-desc">بازی کرش شد یا اینترنت قطع شد</span></div>
+        <div class="radio-row"><span class="radio-code">CODE 2</span><span class="radio-desc">درخواست پشتیبانی هوایی</span></div>
+        <div class="radio-row"><span class="radio-code">CODE 4</span><span class="radio-desc">وضعیت فعلی خاتمه یافت — نیاز به پیگیری نیست</span></div>
+        <div class="radio-row"><span class="radio-code">10-1</span><span class="radio-desc">جمع شدن همه در مکان مشخص‌شده</span></div>
+        <div class="radio-row"><span class="radio-code">10-2</span><span class="radio-desc">سکوت اجباری در محل</span></div>
+        <div class="radio-row"><span class="radio-code">10-3</span><span class="radio-desc">خلوت کردن چت</span></div>
+        <div class="radio-row"><span class="radio-code">10-4</span><span class="radio-desc">شنیده شدم و قبول کردم — تأیید پیام ✅</span></div>
+        <div class="radio-row"><span class="radio-code">10-5</span><span class="radio-desc">آخرین پیام را دوباره تکرار کن</span></div>
+        <div class="radio-row"><span class="radio-code">10-6</span><span class="radio-desc">نادیده گرفتن / رد کردن / قبول نکردن</span></div>
+        <div class="radio-row"><span class="radio-code">10-7</span><span class="radio-desc">عملیات کنسل شد ❌</span></div>
+        <div class="radio-row"><span class="radio-code">10-8</span><span class="radio-desc">آماده باش</span></div>
+        <div class="radio-row"><span class="radio-code">10-9</span><span class="radio-desc">مشغول هستم / در دسترس نیستم</span></div>
+        <div class="radio-row"><span class="radio-code">10-10</span><span class="radio-desc">موفق شدم در عملیات ✅</span></div>
+        <div class="radio-row"><span class="radio-code">10-11</span><span class="radio-desc">موفق نشدم در عملیات ❌</span></div>
+        <div class="radio-row"><span class="radio-code">10-12</span><span class="radio-desc">درخواست مذاکره‌کننده</span></div>
+        <div class="radio-row"><span class="radio-code">10-13</span><span class="radio-desc">تعداد نفرات مجرمین حاضر در صحنه</span></div>
+        <div class="radio-row"><span class="radio-code">10-14</span><span class="radio-desc">حضور مورد مشکوک در صحنه — کمتر از ۳ نفر</span></div>
+        <div class="radio-row"><span class="radio-code">10-15</span><span class="radio-desc">مجرم دستگیر شد</span></div>
+        <div class="radio-row"><span class="radio-code">10-16</span><span class="radio-desc">شهروند به قتل رسید</span></div>
+        <div class="radio-row"><span class="radio-code">10-17</span><span class="radio-desc">مورد مشکوک با احتمال شورش — بیش از ۳ نفر</span></div>
+        <div class="radio-row"><span class="radio-code">10-18</span><span class="radio-desc">در حال ترک شهر</span></div>
+        <div class="radio-row"><span class="radio-code">10-19</span><span class="radio-desc">مجرم در حال فرار با وسیله نقلیه هوایی</span></div>
+        <div class="radio-row"><span class="radio-code">10-20</span><span class="radio-desc">اعلام دقیق مکان / موقعیت</span></div>
+        <div class="radio-row"><span class="radio-code">10-21</span><span class="radio-desc">اعلام دقیق موقعیت (شرایط — افراد حاضر)</span></div>
+        <div class="radio-row"><span class="radio-code">10-22</span><span class="radio-desc">مجرم به ایونت فرار کرد — GO / GOMP</span></div>
+        <div class="radio-row"><span class="radio-code">10-23</span><span class="radio-desc">مجرم صحنه RP را ترک کرد (RRP)</span></div>
+        <div class="radio-row"><span class="radio-code">10-24</span><span class="radio-desc">وضعیت سفید 🟢</span></div>
+        <div class="radio-row"><span class="radio-code">10-25</span><span class="radio-desc">وضعیت قرمز 🔴</span></div>
+        <div class="radio-row"><span class="radio-code">10-26</span><span class="radio-desc">درخواست ورود به شهر</span></div>
+        <div class="radio-row"><span class="radio-code">10-99</span><span class="radio-desc">مأموریت خاتمه یافت — بازگشت به سازمان</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  🎙️ <span>Radio Center</span> — صدا و سیمای ایالت<br>
+  صدای ایالت — همیشه در صحنه — همیشه در حال پخش
+</div>
+
+<script>
+// PARTICLES
+const container = document.getElementById('particles');
+for(let i=0; i<40; i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random()*2.5+0.5;
+  const colors = ['rgba(255,119,51,.9)','rgba(255,170,100,.6)','rgba(240,192,64,.5)','rgba(232,200,160,.15)','rgba(204,68,0,.8)'];
+  p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*16+8}s;animation-delay:${Math.random()*14}s;box-shadow:0 0 ${size*4}px currentColor;`;
+  container.appendChild(p);
+}
+
+// TOGGLE
+function toggle(header){
+  const s = header.parentElement;
+  const wasOpen = s.classList.contains('open');
+  s.classList.toggle('open');
+  if(!wasOpen){
+    const icon = header.querySelector('.c-scene-icon');
+    icon.style.animation = 'none';
+    setTimeout(()=>{ icon.style.animation = ''; }, 10);
+    setTimeout(function(){
+      if(typeof docVisible==='undefined') return;
+      const sections = [...document.querySelectorAll('.c-section')];
+      const idx = sections.indexOf(s);
+      const bub = document.getElementById('doc-bubble');
+      if(bub) bub.classList.remove('show');
+      if(typeof closeExplain==='function') closeExplain();
+      if(!docVisible){
+        docVisible = true; D.opacity = 1; D.scale = 1;
+        D.x = -80; D.y = window.innerHeight/2;
+        D.vx = 0; D.vy = 0;
+      }
+      D.hidingBehind = null;
+      flyToCenter();
+      setTimeout(()=>showBubble(idx), 900);
+    }, 50);
+  }
+}
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*60);
+  });
+},{threshold:0.05});
+document.querySelectorAll('.c-section').forEach(s=>obs.observe(s));
+</script>
+
+<!-- ===== REPORTER CHARACTER SYSTEM ===== -->
+<style>
+#doc-bubble{
+  position:fixed;width:280px;
+  background:rgba(13,6,0,.97);border:1.5px solid #cc4400;
+  border-radius:14px 14px 14px 4px;padding:12px 14px 10px;
+  font-family:'Vazirmatn',sans-serif;font-size:13px;color:var(--text);
+  line-height:1.6;direction:rtl;text-align:right;
+  box-shadow:0 0 28px rgba(255,119,51,.3),0 8px 32px rgba(0,0,0,.8);
+  z-index:10000;pointer-events:all;opacity:0;transform:scale(.7);
+  transition:opacity .3s,transform .3s;
+}
+#doc-bubble.show{opacity:1;transform:scale(1);}
+#doc-bubble-msg{margin-bottom:8px;font-weight:500;}
+#doc-bubble-buttons{display:flex;gap:6px;flex-direction:row-reverse;}
+.doc-btn{flex:1;padding:6px 8px;border:none;border-radius:8px;font-family:'Vazirmatn',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;}
+.doc-btn-yes{background:linear-gradient(135deg,#cc4400,#ff7733);color:#0d0600;}
+.doc-btn-no{background:rgba(255,255,255,.07);color:var(--muted);border:1px solid var(--border);}
+.doc-btn:hover{filter:brightness(1.15);transform:scale(1.04);}
+#doc-explain{
+  position:fixed;width:min(350px,calc(100vw - 60px));
+  background:rgba(13,6,0,.97);border:1.5px solid #ff7733;
+  border-radius:14px;padding:16px 16px 12px;
+  font-family:'Vazirmatn',sans-serif;font-size:13px;line-height:1.8;
+  color:var(--text);direction:rtl;text-align:right;
+  box-shadow:0 0 32px rgba(255,119,51,.2),0 8px 32px rgba(0,0,0,.8);
+  z-index:9998;pointer-events:all;max-height:55vh;overflow-y:auto;display:none;
+}
+#doc-explain.show{display:block;animation:explainIn .3s ease;}
+@keyframes explainIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#doc-explain-title{font-weight:800;font-size:14px;color:#ff7733;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+#doc-explain-close{position:absolute;top:10px;left:12px;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px;border-radius:4px;}
+#doc-explain-close:hover{color:#ef4444;}
+.typing-cursor::after{content:'▌';animation:blink .8s step-end infinite;color:#ff7733;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+#doc-canvas{position:fixed;z-index:9999;pointer-events:none;top:0;left:0;width:100%;height:100%;}
+</style>
+
+<canvas id="doc-canvas"></canvas>
+
+<div id="doc-bubble">
+  <div id="doc-bubble-msg">سلام خبرنگار! این بخش رو برات توضیح بدم؟ 🎙️</div>
+  <div id="doc-bubble-buttons">
+    <button class="doc-btn doc-btn-yes" onclick="docExplain()">آره، توضیح بده 🎙️</button>
+    <button class="doc-btn doc-btn-no" onclick="docDismiss()">خودم می‌خونم</button>
+  </div>
+</div>
+
+<div id="doc-explain">
+  <button id="doc-explain-close" onclick="closeExplain()">✕</button>
+  <div id="doc-explain-title">توضیحات سردبیر</div>
+  <div id="doc-explain-body"></div>
+</div>
+
+<script>
+const canvas = document.getElementById('doc-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+const D = {
+  x:-100, y:window.innerHeight-160,
+  vx:0, vy:0,
+  targetX:80, targetY:window.innerHeight-160,
+  scale:1, rotation:0, t:0,
+  mode:'fly', talking:false, mouthOpen:0,
+  dragging:false, dragOffX:0, dragOffY:0,
+  visible:true, opacity:1,
+  legL:0, legR:0, armL:-0.3, armR:0.3,
+  headBob:0, blinkT:0, blink:0, eyeDir:0,
+  trail:[], hidingBehind:null,
+};
+
+function drawRoundRect(x,y,w,h,r,fill,stroke,lw){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}
+}
+
+// ===== REPORTER CHARACTER DRAW =====
+function drawSoldier(x,y,scale,rot,t,talking,mouthOpen,legL,legR,armL,armR,headBob,blink,eyeDir,opacity){
+  ctx.save();
+  ctx.globalAlpha=Math.max(0,Math.min(1,opacity));
+  ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate(rot);
+
+  // Shadow
+  const sg=ctx.createRadialGradient(0,52,2,0,52,18);
+  sg.addColorStop(0,'rgba(80,30,0,.5)');sg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.beginPath();ctx.ellipse(0,54,18,5,0,0,Math.PI*2);ctx.fillStyle=sg;ctx.fill();
+
+  // Left leg — dark trousers
+  ctx.save();ctx.translate(-8,28);ctx.rotate(legL);
+  drawRoundRect(-5,0,10,24,4,'#1a0c00',null);
+  // shoe left
+  drawRoundRect(-6,22,12,7,3,'#0d0600',null);
+  ctx.restore();
+
+  // Right leg
+  ctx.save();ctx.translate(8,28);ctx.rotate(legR);
+  drawRoundRect(-5,0,10,24,4,'#1a0c00',null);
+  // shoe right
+  drawRoundRect(-6,22,12,7,3,'#0d0600',null);
+  ctx.restore();
+
+  // Body — journalist blazer (dark warm brown with orange accent)
+  drawRoundRect(-16,-4,32,34,6,'#2a1400','rgba(255,119,51,.3)',1);
+
+  // Shirt / tie visible
+  drawRoundRect(-6,-4,12,18,2,'#e8d0b0',null);
+  // Tie — orange
+  ctx.beginPath();
+  ctx.moveTo(0,-3);ctx.lineTo(-3,4);ctx.lineTo(0,14);ctx.lineTo(3,4);ctx.closePath();
+  ctx.fillStyle='#cc4400';ctx.fill();
+  // Tie knot
+  ctx.beginPath();ctx.ellipse(0,-2,3,2,0,0,Math.PI*2);ctx.fillStyle='#aa3300';ctx.fill();
+
+  // Jacket lapels
+  ctx.beginPath();
+  ctx.moveTo(-16,-4);ctx.lineTo(-8,10);ctx.lineTo(-8,-4);ctx.closePath();
+  ctx.fillStyle='#3a1c00';ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(16,-4);ctx.lineTo(8,10);ctx.lineTo(8,-4);ctx.closePath();
+  ctx.fillStyle='#3a1c00';ctx.fill();
+
+  // Press badge on left lapel
+  drawRoundRect(-14,0,14,8,2,'#ff7733',null);
+  ctx.fillStyle='#0d0600';ctx.font='bold 5px Arial';ctx.textAlign='center';ctx.fillText('PRESS',-7,6.5);
+
+  // Belt
+  drawRoundRect(-17,18,34,4,2,'#1a0a00','rgba(255,119,51,.4)',1);
+
+  // Left arm — holding microphone
+  ctx.save();ctx.translate(-16,4);ctx.rotate(armL - 0.3);
+  drawRoundRect(-5,0,10,22,4,'#2a1400',null);
+  // glove/hand left
+  drawRoundRect(-4,20,8,7,3,'#c8a882',null);
+  // MICROPHONE in left hand
+  ctx.save();ctx.translate(-2,26);ctx.rotate(-0.3);
+  // mic body
+  drawRoundRect(-3,-14,6,14,3,'#1a1a1a',null);
+  // mic head
+  ctx.beginPath();ctx.ellipse(0,-16,5,6,0,0,Math.PI*2);ctx.fillStyle='#333';ctx.fill();
+  // mic grill
+  ctx.beginPath();ctx.ellipse(0,-16,4,5,0,0,Math.PI*2);ctx.strokeStyle='rgba(255,119,51,.8)';ctx.lineWidth=1;ctx.stroke();
+  // mic logo dot
+  ctx.beginPath();ctx.arc(0,-16,1.5,0,Math.PI*2);ctx.fillStyle='#ff7733';ctx.fill();
+  ctx.restore();
+  ctx.restore();
+
+  // Right arm
+  ctx.save();ctx.translate(16,4);ctx.rotate(armR);
+  drawRoundRect(-5,0,10,22,4,'#2a1400',null);
+  drawRoundRect(-4,20,8,7,3,'#c8a882',null);
+  ctx.restore();
+
+  // Neck
+  drawRoundRect(-5,-8,10,6,3,'#c8a882',null);
+
+  // HEAD
+  ctx.save();ctx.translate(0,headBob*.5);
+
+  // Head skin
+  drawRoundRect(-13,-35,26,26,7,'#c8a882',null);
+
+  // HAIR — dark journalist look
+  ctx.beginPath();
+  ctx.ellipse(0,-37,13,7,0,Math.PI,0);
+  ctx.fillStyle='#2d1a0a';ctx.fill();
+  // Side hair
+  ctx.fillRect(-13,-36,3,10);
+  ctx.fillRect(10,-36,3,10);
+
+  // Eyebrows
+  ctx.strokeStyle='#2d1a0a';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-10,-26);ctx.lineTo(-4,-24);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(4,-24);ctx.lineTo(10,-26);ctx.stroke();
+
+  // Eyes
+  const eyeScaleY = blink<0.5?1:1-(blink-0.5)*2;
+  [-7,7].forEach((ex)=>{
+    ctx.save();ctx.translate(ex+eyeDir,-21);
+    ctx.scale(1,Math.max(0.05,eyeScaleY));
+    ctx.beginPath();ctx.ellipse(0,0,4,4.5,0,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();
+    ctx.beginPath();ctx.arc(0.5,0.5,2.5,0,Math.PI*2);ctx.fillStyle='#3d2800';ctx.fill();
+    ctx.beginPath();ctx.arc(1.2,-0.5,1,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();
+    ctx.restore();
+  });
+
+  // Nose
+  ctx.beginPath();ctx.moveTo(-2,-16);ctx.quadraticCurveTo(3,-16,3,-14);
+  ctx.strokeStyle='rgba(160,100,70,.6)';ctx.lineWidth=1.2;ctx.stroke();
+
+  // Mouth
+  const mouthY=-10;const mOpen=mouthOpen*5;
+  if(mOpen>0.5){
+    ctx.beginPath();ctx.ellipse(0,mouthY,5,mOpen,0,0,Math.PI*2);ctx.fillStyle='#6b3030';ctx.fill();
+    ctx.fillStyle='white';ctx.fillRect(-4,mouthY-mOpen*.5,4,mOpen*.4);ctx.fillRect(0,mouthY-mOpen*.5,4,mOpen*.4);
+  }
+  ctx.beginPath();ctx.moveTo(-5,mouthY+mOpen*.2);ctx.quadraticCurveTo(0,mouthY+mOpen*.6+2,5,mouthY+mOpen*.2);
+  ctx.strokeStyle='#a06050';ctx.lineWidth=1.8;ctx.stroke();
+
+  // Earpiece (journalist earphone)
+  ctx.beginPath();ctx.arc(12,-18,3,0,Math.PI*2);ctx.fillStyle='#ff7733';ctx.fill();
+  ctx.beginPath();ctx.arc(12,-18,1.5,0,Math.PI*2);ctx.fillStyle='#cc4400';ctx.fill();
+
+  ctx.restore();
+
+  // Glow under feet — orange
+  const grd=ctx.createRadialGradient(0,48,2,0,48,18);
+  grd.addColorStop(0,'rgba(255,119,51,.4)');grd.addColorStop(1,'rgba(255,119,51,0)');
+  ctx.beginPath();ctx.ellipse(0,50,16,4,0,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+
+  ctx.restore();
+}
+
+// ANIMATION LOOP
+let lastTime=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  const dt=Math.min((ts-lastTime)/1000,0.05);
+  lastTime=ts;
+  if(!docVisible){ctx.clearRect(0,0,canvas.width,canvas.height);return;}
+  D.t+=dt;
+
+  if(!D.dragging){
+    if(D.mode==='fly'){
+      const dx=D.targetX-D.x,dy=D.targetY-D.y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist>4){D.vx+=dx*4*dt;D.vy+=dy*4*dt;D.vx*=.88;D.vy*=.88;}
+      else{D.vx*=.7;D.vy*=.7;if(dist<2)D.mode='idle';}
+    } else if(D.mode==='idle'){
+      D.vx*=.85;D.vy*=.85;D.vy+=Math.sin(D.t*2)*.3;
+    } else if(D.mode==='hide'){
+      D.vx*=.8;D.vy*=.8;D.opacity-=dt*1.8;D.scale-=dt*1.2;
+      if(D.opacity<=0){docVisible=false;D.opacity=0;}
+    }
+    D.x+=D.vx;D.y+=D.vy;
+    D.x=Math.max(30,Math.min(canvas.width-30,D.x));
+    D.y=Math.max(60,Math.min(canvas.height-60,D.y));
+  }
+
+  const speed=Math.sqrt(D.vx*D.vx+D.vy*D.vy);
+  const walkAmp=Math.min(speed*.12,.5);
+  D.legL=Math.sin(D.t*8)*walkAmp;D.legR=-Math.sin(D.t*8)*walkAmp;
+  D.armL=-0.3+Math.sin(D.t*8)*walkAmp*.7;D.armR=0.3-Math.sin(D.t*8)*walkAmp*.7;
+  if(speed<1){D.armL=-0.3+Math.sin(D.t*1.5)*.15;D.armR=0.3+Math.sin(D.t*1.5+1)*.15;}
+  D.rotation=D.vx*.012;
+  D.headBob=Math.sin(D.t*3)*1.5+Math.sin(D.t*5)*.5;
+  D.blinkT+=dt;
+  if(D.blinkT>3.5+Math.random()*2){D.blinkT=0;D.blink=0.99;}
+  if(D.blink>0)D.blink=Math.max(0,D.blink-dt*4);
+  D.eyeDir=Math.sin(D.t*.7)*1.5;
+  if(D.talking){D.mouthOpen=0.5+0.5*Math.abs(Math.sin(D.t*12));}
+  else{D.mouthOpen*=.85;}
+
+  if(speed>3&&D.mode==='fly'){
+    D.trail.push({x:D.x+Math.random()*10-5,y:D.y+Math.random()*10-5,life:1,r:Math.random()*4+2});
+  }
+  D.trail.forEach(p=>{p.life-=dt*2;});
+  D.trail=D.trail.filter(p=>p.life>0);
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  D.trail.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,119,51,${p.life*.3})`;ctx.fill();
+  });
+
+  drawSoldier(D.x,D.y,D.scale,D.rotation,D.t,D.talking,D.mouthOpen,D.legL,D.legR,D.armL,D.armR,D.headBob,D.blink,D.eyeDir,D.opacity);
+
+  const bub=document.getElementById('doc-bubble');
+  if(bub.classList.contains('show')){
+    bub.style.left=Math.min(D.x+30,window.innerWidth-300)+'px';
+    bub.style.top=Math.max(D.y-170,70)+'px';
+  }
+  const exp=document.getElementById('doc-explain');
+  if(exp.classList.contains('show')){
+    exp.style.left=Math.min(D.x+40,window.innerWidth-370)+'px';
+    exp.style.top=Math.max(D.y-310,70)+'px';
+  }
+}
+requestAnimationFrame(loop);
+
+// DRAG
+function getPos(e){return e.touches?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};}
+function hitDoc(x,y){return Math.abs(x-D.x)<38&&Math.abs(y-D.y)<58;}
+canvas.addEventListener('mousedown',e=>{if(!docVisible)return;const p=getPos(e);if(hitDoc(p.x,p.y)){e.stopPropagation();D.dragging=true;D.dragOffX=p.x-D.x;D.dragOffY=p.y-D.y;canvas.style.cursor='grabbing';}});
+document.addEventListener('touchstart',e=>{if(!docVisible)return;const p=getPos(e);if(hitDoc(p.x,p.y)){D.dragging=true;D.dragOffX=p.x-D.x;D.dragOffY=p.y-D.y;e.preventDefault();}},{passive:false});
+document.addEventListener('mousemove',e=>{if(!D.dragging)return;const p=getPos(e);D.x=p.x-D.dragOffX;D.y=p.y-D.dragOffY;});
+document.addEventListener('touchmove',e=>{if(!D.dragging)return;const p=getPos(e);D.x=p.x-D.dragOffX;D.y=p.y-D.dragOffY;e.preventDefault();},{passive:false});
+function endDrag(){D.dragging=false;canvas.style.cursor='default';D.mode='fly';D.targetX=D.x;D.targetY=D.y;}
+document.addEventListener('mouseup',endDrag);document.addEventListener('touchend',endDrag);
+let mouseDownTime=0;
+document.addEventListener('mousedown',e=>{if(docVisible&&hitDoc(getPos(e).x,getPos(e).y))mouseDownTime=Date.now();});
+document.addEventListener('mouseup',e=>{if(!docVisible)return;const p=getPos(e);if(Date.now()-mouseDownTime<200&&hitDoc(p.x,p.y))showBubble(currentSection);});
+
+// BUBBLE
+function flyToCenter(){
+  const vw=window.innerWidth,vh=window.innerHeight;
+  D.targetX=vw/2+(Math.random()-.5)*80;D.targetY=vh/2+(Math.random()-.5)*60;
+  D.mode='fly';D.scale=1;D.opacity=1;docVisible=true;
+}
+
+let currentSection=-1;
+let docVisible=false;
+
+const sectionTitles=['معرفی سازمان','شیفت کاری','شرایط عضویت','اخلاق و قوانین','وسایل نقلیه','درجات و وظایف','پخش زنده','کدهای رادیویی'];
+
+function showBubble(idx){
+  if(idx<0)return;
+  currentSection=idx;
+  document.getElementById('doc-bubble-msg').textContent=`بخش «${sectionTitles[idx]||idx}» رو برات توضیح بدم خبرنگار؟ 🎙️`;
+  D.talking=true;
+  document.getElementById('doc-bubble').classList.add('show');
+  setTimeout(()=>{D.talking=false;},2000);
+}
+
+const richExplain={
+  0:`🎙️ رادیو سنتر — صدای رسمی ایالت امگا
+
+📌 سه مأموریت اصلی:
+• اطلاع‌رسانی از تمامی اخبار ایالت
+• پخش زنده مصاحبه‌های رسمی
+• گزارش روزانه آب و هوای شهرها
+
+📡 این سازمان چشم و گوش مردم ایالت است.
+هر خبرنگار اینجا مسئولیت مستقیم در آگاه‌سازی مردم داره.
+
+💪 با افتخار گزارش کن — ایالت صدای تو رو می‌شنوه.`,
+
+  1:`⏰ سه شیفت رسمی رادیو سنتر:
+
+🌅 شیفت صبح (۹:۰۰ تا ۱۲:۰۰):
+بهترین تایم برای گزارش رویدادهای روز
+
+🏙️ شیفت عصر (۱۴:۰۰ تا ۱۸:۰۰):
+شیفت اصلی — بیشترین فعالیت خبری
+
+🌙 شیفت شب (۲۰:۳۰ تا ۰۰:۰۰):
+پخش زنده شبانه — مهم‌ترین شیفت روز
+
+⚠️ غیبت بدون اطلاع ارشد = اخطار رسمی!`,
+
+  2:`🪪 شرایط ورود به رادیو سنتر:
+
+✅ شرایط لازم:
+۱ سن حداقل ۱۲ سال
+۲ ادب و رفتار معاشرتی
+۳ مهارت ادیتوری حرفه‌ای
+۴ آشنایی کامل با قوانین RP
+۵ حفظ کدهای رادیویی
+۶ آشنایی با قوانین سازمان
+
+📝 رئیس یا معاون مستقیماً جذب می‌کنند.
+بدون تأیید رئیس عضویت رسمی نمیشی!`,
+
+  3:`📜 قوانین طلایی رادیو سنتر:
+
+🤝 احترام: با همه محترمانه رفتار کن
+🎙️ نام درجه: همیشه از اسم درجه استفاده کن
+🚫 کلمات ممنوع: xd، hh، Hol و ... ممنوع
+📰 گزارش روزانه: هر روز خبرت رو به ارشد بده
+🎤 مصاحبه: هفته‌ای ۴ بار از ارگان مخصوص
+⚠️ مافیا: مصاحبه با مافیا و گنگستر ممنوع!`,
+
+  4:`🚗 قوانین وسایل نقلیه:
+
+🚁 بالگرد:
+فقط برای مصاحبه‌گران مجاز است
+
+🌦️ ون رادیویی:
+فقط برای افراد آب و هوا شناس
+
+🚙 سایر ماشین‌ها:
+همه می‌توانند استفاده کنند
+به جز ادیتورها از موارد بالا
+
+❌ استفاده غیرمجاز = تخلف جدی!`,
+
+  5:`🎖️ سلسله‌مراتب رادیو سنتر:
+
+RANK 1: فیلمبردار → فیلم از صحنه و خبرنگار
+RANK 2: فیلمبردار مصاحبه → فیلم از مصاحبه‌گر
+RANK 3-4: خبرنگار → جمع‌آوری و گزارش اخبار
+RANK 5: مصاحبه‌گر → مصاحبه از ارتش و پلیس
+RANK 6: مصاحبه‌گر ارشد → رئیس‌جمهور، فدرال، LS
+RANK 7: هوا شناس → آب و هوای همه شهرها
+RANK 8: ادیتور → ویرایش و تحویل متن به ارشد
+RANK 9: ارشد → پست متن در گروه اخبار ایالت
+RANK 10: رئیس → فرماندهی کل سازمان
+
+⭐ همه از رئیس اطاعت می‌کنند.`,
+
+  6:`🔴 پخش زنده — قوانین مهم:
+
+⏰ ساعت پخش: هر شب ۲۱:۰۰
+
+📋 قوانین:
+① درون سازمان یا بالگرد باشد
+② حداکثر ۲ نفر در پخش
+③ لحن رسمی اجباری است
+④ حداکثر یک مهمان مجاز است
+
+🎙️ پخش زنده نمایش اصلی رادیو سنتره!
+با کیفیت و حرفه‌ای پخش کن.`,
+
+  7:`📡 کدهای رادیویی — حفظشون کن!
+
+CODE 0: بازی کرش / اینترنت قطع
+CODE 4: وضعیت خاتمه یافت
+10-4: تأیید / فهمیدم ✅
+10-7: عملیات کنسل شد
+10-8: آماده باش
+10-10: موفق شدم ✅
+10-15: مجرم دستگیر شد
+10-20: اعلام دقیق موقعیت
+10-24: وضعیت سفید 🟢
+10-25: وضعیت قرمز 🔴
+10-99: مأموریت خاتمه
+
+💡 این کدها ارتباط تیمی را حرفه‌ای می‌کنند!`
+};
+
+function docExplain(){
+  document.getElementById('doc-bubble').classList.remove('show');
+  D.talking=true;
+  const ep=document.getElementById('doc-explain');
+  document.getElementById('doc-explain-title').textContent=sectionTitles[currentSection]||'توضیحات سردبیر';
+  const eb=document.getElementById('doc-explain-body');
+  ep.classList.add('show');
+  eb.innerHTML='';
+  const text=richExplain[currentSection]||'اطلاعات این بخش به زودی تکمیل میشه.';
+  typeText(eb,text).then(()=>{D.talking=false;});
+}
+
+function docDismiss(){
+  document.getElementById('doc-bubble').classList.remove('show');
+  closeExplain();D.talking=false;D.hidingBehind=null;D.mode='hide';
+}
+
+function closeExplain(){document.getElementById('doc-explain').classList.remove('show');}
+
+function typeText(el,text){
+  return new Promise(res=>{
+    let i=0,full='';
+    const iv=setInterval(()=>{
+      if(i<text.length){
+        full+=text[i++];
+        el.innerHTML=full.replace(/\n/g,'<br>')+'<span class="typing-cursor"></span>';
+        el.parentElement.scrollTop=el.parentElement.scrollHeight;
+      } else {el.innerHTML=full.replace(/\n/g,'<br>');clearInterval(iv);res();}
+    },16);
+  });
+}
+</script>
+</body>
+</html>
